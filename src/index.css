@@ -1,0 +1,300 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import url("https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap");
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #faf8f7;
+  --foreground: #1a1a1a;
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+  --primary: #ed1c24;
+  --primary-foreground: #ffffff;
+  --secondary: #fde8e9;
+  --secondary-foreground: #7a0b0f;
+  --muted: #f3f4f6;
+  --muted-foreground: #5c5c5c;
+  --accent: #c41230;
+  --accent-foreground: #ffffff;
+  --destructive: #b00020;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #ed1c24;
+  --chart-1: #ed1c24;
+  --chart-2: #c41230;
+  --chart-3: #1a1a1a;
+  --chart-4: #6b7280;
+  --chart-5: #f87171;
+  --sidebar: #fff7f7;
+  --sidebar-foreground: #1a1a1a;
+  --sidebar-primary: #ed1c24;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #fde8e9;
+  --sidebar-accent-foreground: #7a0b0f;
+  --sidebar-border: #f1d5d6;
+  --sidebar-ring: #ed1c24;
+  --font-sans: "Ubuntu", "IBM Plex Sans", sans-serif;
+  --font-display: var(--font-sans);
+  --editor-bank-width: clamp(260px, 19vw, 310px);
+  --editor-properties-width: clamp(300px, 23vw, 360px);
+  --editor-panel-gap: 0.75rem;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: #ed1c24;
+  --primary-foreground: #ffffff;
+  --secondary: #4d0b0e;
+  --secondary-foreground: #ffffff;
+  --muted: #2a2a2a;
+  --muted-foreground: #bdbdbd;
+  --accent: #c41230;
+  --accent-foreground: #ffffff;
+  --destructive: #ff6b6b;
+  --border: rgba(255, 255, 255, 0.12);
+  --input: rgba(255, 255, 255, 0.18);
+  --ring: #ed1c24;
+  --chart-1: #ed1c24;
+  --chart-2: #c41230;
+  --chart-3: #f3f4f6;
+  --chart-4: #9ca3af;
+  --chart-5: #f87171;
+  --sidebar: #1f1f1f;
+  --sidebar-foreground: #f5f5f5;
+  --sidebar-primary: #ed1c24;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #4d0b0e;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.12);
+  --sidebar-ring: #ed1c24;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply text-foreground;
+    font-family: var(--font-sans);
+    background: var(--background);
+    overflow-y: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: inherit;
+    letter-spacing: -0.02em;
+  }
+}
+
+.app-surface {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.dark .app-surface {
+  background: rgba(15, 23, 42, 0.92);
+}
+
+.columns-preview > div {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: stretch;
+}
+
+.columns-preview > div > * {
+  border-radius: 4px;
+  border: 3px solid #e2e8f0;
+  height: 100%;
+  background: #f1f5f9;
+  box-shadow: inset 0 0 0 1px #cbd5f5;
+  overflow: hidden;
+}
+
+.columns-preview > div > * > * {
+  border-radius: 0;
+  border: none;
+  border-right: 2px solid #d9e2ec;
+  height: 26px;
+  min-height: 100%;
+  background: #e2e8f0;
+}
+
+.columns-preview > div > * > *:last-child {
+  border-right: none;
+}
+
+.canvas-control {
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.canvas-control-group:hover .canvas-control,
+.canvas-control-group:focus-within .canvas-control,
+.canvas-control-group:active .canvas-control {
+  opacity: 1;
+}
+
+/* Emulate Bootstrap display utilities against the selected canvas viewport,
+   since Bootstrap media queries follow browser width, not the simulated canvas width. */
+[data-canvas-root='true'][data-canvas-viewport] .d-none { display: none !important; }
+[data-canvas-root='true'][data-canvas-viewport] .d-inline { display: inline !important; }
+[data-canvas-root='true'][data-canvas-viewport] .d-inline-block { display: inline-block !important; }
+[data-canvas-root='true'][data-canvas-viewport] .d-block { display: block !important; }
+[data-canvas-root='true'][data-canvas-viewport] .d-grid { display: grid !important; }
+[data-canvas-root='true'][data-canvas-viewport] .d-inline-grid { display: inline-grid !important; }
+[data-canvas-root='true'][data-canvas-viewport] .d-table { display: table !important; }
+[data-canvas-root='true'][data-canvas-viewport] .d-table-row { display: table-row !important; }
+[data-canvas-root='true'][data-canvas-viewport] .d-table-cell { display: table-cell !important; }
+[data-canvas-root='true'][data-canvas-viewport] .d-flex { display: flex !important; }
+[data-canvas-root='true'][data-canvas-viewport] .d-inline-flex { display: inline-flex !important; }
+
+[data-canvas-root='true'][data-canvas-viewport='tablet'] .d-sm-none,
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-sm-none { display: none !important; }
+[data-canvas-root='true'][data-canvas-viewport='tablet'] .d-sm-inline,
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-sm-inline { display: inline !important; }
+[data-canvas-root='true'][data-canvas-viewport='tablet'] .d-sm-inline-block,
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-sm-inline-block { display: inline-block !important; }
+[data-canvas-root='true'][data-canvas-viewport='tablet'] .d-sm-block,
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-sm-block { display: block !important; }
+[data-canvas-root='true'][data-canvas-viewport='tablet'] .d-sm-grid,
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-sm-grid { display: grid !important; }
+[data-canvas-root='true'][data-canvas-viewport='tablet'] .d-sm-inline-grid,
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-sm-inline-grid { display: inline-grid !important; }
+[data-canvas-root='true'][data-canvas-viewport='tablet'] .d-sm-table,
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-sm-table { display: table !important; }
+[data-canvas-root='true'][data-canvas-viewport='tablet'] .d-sm-table-row,
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-sm-table-row { display: table-row !important; }
+[data-canvas-root='true'][data-canvas-viewport='tablet'] .d-sm-table-cell,
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-sm-table-cell { display: table-cell !important; }
+[data-canvas-root='true'][data-canvas-viewport='tablet'] .d-sm-flex,
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-sm-flex { display: flex !important; }
+[data-canvas-root='true'][data-canvas-viewport='tablet'] .d-sm-inline-flex,
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-sm-inline-flex { display: inline-flex !important; }
+
+[data-canvas-root='true'][data-canvas-viewport='tablet'] .d-md-none,
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-md-none { display: none !important; }
+[data-canvas-root='true'][data-canvas-viewport='tablet'] .d-md-inline,
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-md-inline { display: inline !important; }
+[data-canvas-root='true'][data-canvas-viewport='tablet'] .d-md-inline-block,
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-md-inline-block { display: inline-block !important; }
+[data-canvas-root='true'][data-canvas-viewport='tablet'] .d-md-block,
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-md-block { display: block !important; }
+[data-canvas-root='true'][data-canvas-viewport='tablet'] .d-md-grid,
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-md-grid { display: grid !important; }
+[data-canvas-root='true'][data-canvas-viewport='tablet'] .d-md-inline-grid,
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-md-inline-grid { display: inline-grid !important; }
+[data-canvas-root='true'][data-canvas-viewport='tablet'] .d-md-table,
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-md-table { display: table !important; }
+[data-canvas-root='true'][data-canvas-viewport='tablet'] .d-md-table-row,
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-md-table-row { display: table-row !important; }
+[data-canvas-root='true'][data-canvas-viewport='tablet'] .d-md-table-cell,
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-md-table-cell { display: table-cell !important; }
+[data-canvas-root='true'][data-canvas-viewport='tablet'] .d-md-flex,
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-md-flex { display: flex !important; }
+[data-canvas-root='true'][data-canvas-viewport='tablet'] .d-md-inline-flex,
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-md-inline-flex { display: inline-flex !important; }
+
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-lg-none { display: none !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-lg-inline { display: inline !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-lg-inline-block { display: inline-block !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-lg-block { display: block !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-lg-grid { display: grid !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-lg-inline-grid { display: inline-grid !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-lg-table { display: table !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-lg-table-row { display: table-row !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-lg-table-cell { display: table-cell !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-lg-flex { display: flex !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-lg-inline-flex { display: inline-flex !important; }
+
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-xl-none { display: none !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-xl-inline { display: inline !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-xl-inline-block { display: inline-block !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-xl-block { display: block !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-xl-grid { display: grid !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-xl-inline-grid { display: inline-grid !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-xl-table { display: table !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-xl-table-row { display: table-row !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-xl-table-cell { display: table-cell !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-xl-flex { display: flex !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-xl-inline-flex { display: inline-flex !important; }
+
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-xxl-none { display: none !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-xxl-inline { display: inline !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-xxl-inline-block { display: inline-block !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-xxl-block { display: block !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-xxl-grid { display: grid !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-xxl-inline-grid { display: inline-grid !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-xxl-table { display: table !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-xxl-table-row { display: table-row !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-xxl-table-cell { display: table-cell !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-xxl-flex { display: flex !important; }
+[data-canvas-root='true'][data-canvas-viewport='desktop'] .d-xxl-inline-flex { display: inline-flex !important; }
+
+/* Keep TinyMCE menus/dropdowns above the editor iframe and modal content. */
+.tox .tox-edit-area__iframe {
+  position: relative;
+  z-index: 1;
+}
+
+.tox .tox-menu,
+.tox .tox-collection,
+.tox .tox-pop,
+.tox .tox-swatches,
+.tox .tox-dialog-wrap,
+.tox-tinymce-aux {
+  z-index: 70001 !important;
+}
